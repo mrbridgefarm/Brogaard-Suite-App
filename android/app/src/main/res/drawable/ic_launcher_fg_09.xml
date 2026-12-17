@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Calendar binder rings inside top header -->
+    <path
+        android:pathData="M39,24.5 L39,30.5 M69,24.5 L69,30.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.3"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M62.67,53.3 Q62.67,56.59 61.95,59.18 Q61.23,61.76 59.84,63.55 Q58.46,65.34 56.47,66.3 Q54.47,67.25 51.94,67.25 Q48.92,67.25 46.74,66.29 L46.74,61.82 Q48.68,63.09 51.41,63.09 Q54.21,63.09 55.79,61.18 Q57.38,59.27 57.39,55.66 L57.29,55.63 Q55.66,58.05 52.32,58.05 Q50.81,58.05 49.53,57.48 Q48.25,56.92 47.31,55.91 Q46.37,54.9 45.85,53.51 Q45.33,52.12 45.33,50.45 Q45.33,48.51 45.96,46.91 Q46.6,45.31 47.74,44.16 Q48.89,43.01 50.48,42.38 Q52.08,41.75 54.03,41.75 Q56.04,41.75 57.63,42.53 Q59.23,43.32 60.36,44.8 Q61.49,46.28 62.08,48.43 Q62.67,50.57 62.67,53.3 Z M57.19,50.42 Q57.19,49.47 56.95,48.64 Q56.71,47.8 56.28,47.2 Q55.85,46.6 55.23,46.25 Q54.61,45.89 53.87,45.89 Q53.17,45.89 52.57,46.21 Q51.98,46.51 51.55,47.05 Q51.12,47.6 50.88,48.35 Q50.64,49.11 50.64,49.99 Q50.64,50.95 50.88,51.7 Q51.12,52.45 51.56,52.96 Q52,53.48 52.62,53.74 Q53.24,54.01 53.99,54.01 Q54.71,54.01 55.3,53.73 Q55.88,53.44 56.3,52.96 Q56.73,52.48 56.95,51.83 Q57.19,51.17 57.19,50.42 Z"
+        android:fillColor="#FFFFFFFF" />
+    <!-- Brogaard Suite dots -->
+    <path android:pathData="M44,75.8 A2.3,2.3 0 1,1 43.99,75.8 Z" android:fillColor="#60A5FA" />
+    <path android:pathData="M54,75.8 A2.3,2.3 0 1,1 53.99,75.8 Z" android:fillColor="#34D399" />
+    <path android:pathData="M64,75.8 A2.3,2.3 0 1,1 63.99,75.8 Z" android:fillColor="#F472B6" />
+</vector>

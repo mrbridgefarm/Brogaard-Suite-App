@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Calendar binder rings inside top header -->
+    <path
+        android:pathData="M39,24.5 L39,30.5 M69,24.5 L69,30.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.3"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M46.13,66.16 L46.13,61.45 Q48.7,63.02 51.6,63.02 Q53.78,63.02 55.01,61.98 Q56.25,60.94 56.25,59.16 Q56.25,55.44 50.98,55.44 Q49.05,55.44 46.51,55.73 L47.46,41.75 L60.72,41.75 L60.72,46.26 L51.67,46.26 L51.32,51.28 Q52.66,51.17 53.64,51.17 Q57.5,51.17 59.69,53.2 Q61.87,55.23 61.87,58.65 Q61.87,62.44 59.27,64.85 Q56.67,67.25 52.21,67.25 Q48.59,67.25 46.13,66.16 Z"
+        android:fillColor="#FFFFFFFF" />
+    <!-- Brogaard Suite dots -->
+    <path android:pathData="M44,75.8 A2.3,2.3 0 1,1 43.99,75.8 Z" android:fillColor="#60A5FA" />
+    <path android:pathData="M54,75.8 A2.3,2.3 0 1,1 53.99,75.8 Z" android:fillColor="#34D399" />
+    <path android:pathData="M64,75.8 A2.3,2.3 0 1,1 63.99,75.8 Z" android:fillColor="#F472B6" />
+</vector>

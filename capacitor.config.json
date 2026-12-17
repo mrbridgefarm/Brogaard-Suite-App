@@ -1,0 +1,12 @@
+{
+  "appId": "dk.mrbridgefarm.brogaardkalender",
+  "appName": "Kalender",
+  "webDir": "dist",
+  "loggingBehavior": "none",
+  "backgroundColor": "#0f172a",
+  "plugins": {
+    "CapacitorHttp": { "enabled": false },
+    "StatusBar": { "overlaysWebView": false }
+  },
+  "android": { "resolveServiceWorkerRequests": false }
+}

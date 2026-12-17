@@ -1,0 +1,7 @@
+-keep class dk.mrbridgefarm.brogaardkalender.**Plugin { *; }
+-keep class * extends androidx.work.ListenableWorker { public <init>(...); }
+-keep class * extends android.content.BroadcastReceiver { public <init>(...); }
+-keep class * extends android.appwidget.AppWidgetProvider { public <init>(...); }
+-keep class * extends android.widget.RemoteViewsService { public <init>(...); }
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile

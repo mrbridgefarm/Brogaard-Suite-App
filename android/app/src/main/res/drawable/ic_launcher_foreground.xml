@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Bridgefarm-Suite style generic glass calendar frame (no date number) -->
+    <path
+        android:pathData="M35,28 L73,28 A8,8 0 0,1 81,36 L81,72 A8,8 0 0,1 73,80 L35,80 A8,8 0 0,1 27,72 L27,36 A8,8 0 0,1 35,28 Z"
+        android:fillColor="#520F172A"
+        android:strokeColor="#E6FFFFFF"
+        android:strokeWidth="2.5" />
+    <!-- Top calendar header tint -->
+    <path
+        android:pathData="M35,28 L73,28 A8,8 0 0,1 81,36 L81,38 L27,38 L27,36 A8,8 0 0,1 35,28 Z"
+        android:fillColor="#4093C5FD" />
+    <!-- Calendar binder rings -->
+    <path
+        android:pathData="M42,24 L42,31 M66,24 L66,31"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round" />
+    <!-- Clean calendar lines -->
+    <path
+        android:pathData="M37,47 L71,47 M37,55 L71,55 M37,63 L59,63"
+        android:strokeColor="#CCFFFFFF"
+        android:strokeWidth="3.0"
+        android:strokeLineCap="round" />
+    <!-- Suite indicator dots (Mail / Cal / Contacts) -->
+    <path android:pathData="M44,71.8 A2.2,2.2 0 1,1 43.99,71.8 Z" android:fillColor="#60A5FA" />
+    <path android:pathData="M54,71.8 A2.2,2.2 0 1,1 53.99,71.8 Z" android:fillColor="#34D399" />
+    <path android:pathData="M64,71.8 A2.2,2.2 0 1,1 63.99,71.8 Z" android:fillColor="#F472B6" />
+</vector>

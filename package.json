@@ -1,0 +1,47 @@
+{
+  "name": "brogaard-suite-app",
+  "private": true,
+  "version": "0.3.2",
+  "description": "Brogaard Kalender: privat open source Android-kalender med indbygget CalDAV-synkronisering i Brogaard Suite-familien.",
+  "license": "AGPL-3.0-only",
+  "author": "mrbridgefarm (https://github.com/mrbridgefarm)",
+  "homepage": "https://github.com/mrbridgefarm/Brogaard-Suite-App",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mrbridgefarm/Brogaard-Suite-App.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mrbridgefarm/Brogaard-Suite-App/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vue-tsc --noEmit && vite build",
+    "test": "vitest run",
+    "android:sync": "npm run build && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.5.3",
+    "@capacitor/status-bar": "^8.0.4",
+    "dexie": "^4.0.11",
+    "ical.js": "^2.2.1",
+    "lucide-vue-next": "^0.475.0",
+    "pinia": "^3.0.1",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.3",
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "fake-indexeddb": "^6.0.0",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7",
+    "vue-tsc": "^2.2.8"
+  }
+}

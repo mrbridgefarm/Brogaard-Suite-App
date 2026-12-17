@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kalender</string>
+    <string name="title_activity_main">Kalender</string>
+    <string name="package_name" translatable="false">dk.mrbridgefarm.brogaardkalender</string>
+    <string name="custom_url_scheme" translatable="false">dk.mrbridgefarm.brogaardkalender</string>
+
+    <string name="reminder_channel_name">Reminders</string>
+    <string name="reminder_channel_description">Event reminders</string>
+    <string name="reminder_generic_title">Reminder</string>
+    <string name="reminder_snooze_10m">Snooze 10 min</string>
+
+    <string name="widget_schedule_label">Agenda</string>
+    <string name="widget_schedule_description">Today and the next 7 days with your events</string>
+    <string name="widget_month_label">Month</string>
+    <string name="widget_month_description">Interactive monthly grid with today highlight</string>
+    <string name="widget_date_icon_label">Date icon</string>
+    <string name="widget_date_icon_description">1x1 live icon in Bridgefarm-Suite style showing today\'s date</string>
+
+    <string name="widget_no_events_today">No events today.</string>
+    <string name="widget_add_event">New event</string>
+
+    <string name="widget_config_title">Widget settings</string>
+    <string name="widget_config_preview_sub">Preview with chosen background</string>
+    <string name="widget_config_theme">Theme</string>
+    <string name="widget_theme_system">Follow system</string>
+    <string name="widget_theme_dark">Dark</string>
+    <string name="widget_theme_light">Light</string>
+    <string name="widget_config_opacity">Background opacity (0% = transparent)</string>
+    <string name="widget_config_days">Days ahead (Agenda)</string>
+    <string name="widget_days_7">7 days (default)</string>
+    <string name="widget_days_14">14 days</string>
+    <string name="widget_days_30">30 days</string>
+    <string name="widget_days_90">90 days</string>
+    <string name="widget_config_save">Save</string>
+</resources>
