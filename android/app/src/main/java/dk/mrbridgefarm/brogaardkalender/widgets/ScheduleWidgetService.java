@@ -38,6 +38,7 @@ public class ScheduleWidgetService extends RemoteViewsService {
         final long dayMs;
         final String weekdayText;
         final String dayNumberText;
+        final String emptyMessage;
         final WidgetStore.EventItem event;
 
         Row(
@@ -49,6 +50,7 @@ public class ScheduleWidgetService extends RemoteViewsService {
             long dayMs,
             String weekdayText,
             String dayNumberText,
+            String emptyMessage,
             WidgetStore.EventItem event
         ) {
             this.type = type;
@@ -59,6 +61,7 @@ public class ScheduleWidgetService extends RemoteViewsService {
             this.dayMs = dayMs;
             this.weekdayText = weekdayText;
             this.dayNumberText = dayNumberText;
+            this.emptyMessage = emptyMessage;
             this.event = event;
         }
     }
@@ -112,16 +115,24 @@ public class ScheduleWidgetService extends RemoteViewsService {
                 String todayWeekday = shortWeekday(todayStart, locale);
                 String todayNum = String.valueOf(dayOfMonth(todayStart));
 
-                // 1. Collect today's events
+                // 1. Collect today's remaining events (hide finished timed events, keep all-day events)
+                boolean hadEndedEventsToday = false;
                 List<WidgetStore.EventItem> todayEvents = new ArrayList<>();
                 for (WidgetStore.EventItem ev : snap.events) {
                     if (ev.start < tomorrowStart && ev.end > todayStart) {
-                        todayEvents.add(ev);
+                        if (!ev.allDay && ev.end <= nowMs) {
+                            hadEndedEventsToday = true;
+                        } else {
+                            todayEvents.add(ev);
+                        }
                     }
                 }
 
                 if (todayEvents.isEmpty()) {
-                    built.add(new Row(Row.TYPE_TODAY_EMPTY, null, true, true, true, todayStart, todayWeekday, todayNum, null));
+                    String emptyMsg = isEnglish
+                        ? (hadEndedEventsToday ? "Nothing else today." : "No events today.")
+                        : (hadEndedEventsToday ? "Der er ikke mere i dag." : "Ingen aftaler i dag.");
+                    built.add(new Row(Row.TYPE_TODAY_EMPTY, null, true, true, true, todayStart, todayWeekday, todayNum, emptyMsg, null));
                 } else {
                     for (int i = 0; i < todayEvents.size(); i++) {
                         boolean first = i == 0;
@@ -135,6 +146,7 @@ public class ScheduleWidgetService extends RemoteViewsService {
                             todayStart,
                             todayWeekday,
                             todayNum,
+                            null,
                             todayEvents.get(i)
                         ));
                     }
@@ -167,7 +179,7 @@ public class ScheduleWidgetService extends RemoteViewsService {
                     long wkStart = wkEntry.getKey();
                     long wkEnd = addDays(wkStart, 6);
                     String weekHeader = formatWeekHeader(wkStart, wkEnd, locale, isEnglish);
-                    built.add(new Row(Row.TYPE_WEEK_HEADER, weekHeader, false, false, false, wkStart, null, null, null));
+                    built.add(new Row(Row.TYPE_WEEK_HEADER, weekHeader, false, false, false, wkStart, null, null, null, null));
 
                     for (Map.Entry<Long, List<WidgetStore.EventItem>> dayEntry : wkEntry.getValue().entrySet()) {
                         long dayMs = dayEntry.getKey();
@@ -184,6 +196,7 @@ public class ScheduleWidgetService extends RemoteViewsService {
                                 dayMs,
                                 wkDay,
                                 dayNum,
+                                null,
                                 dayEvents.get(i)
                             ));
                         }
@@ -225,9 +238,10 @@ public class ScheduleWidgetService extends RemoteViewsService {
                     rv.setTextViewText(R.id.today_badge_num, row.dayNumberText);
                     rv.setTextColor(R.id.today_badge_num, theme.badgeTextColor);
 
+                    String fallbackEmpty = isEnglish ? "No events today." : "Ingen aftaler i dag.";
                     rv.setTextViewText(
                         R.id.today_empty_text,
-                        isEnglish ? "No events today." : "Ingen aftaler i dag."
+                        row.emptyMessage != null ? row.emptyMessage : fallbackEmpty
                     );
                     rv.setTextColor(R.id.today_empty_text, theme.mutedTextColor);
                     rv.setInt(R.id.row_divider, "setBackgroundColor", theme.dividerColor);

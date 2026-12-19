@@ -1,7 +1,7 @@
 {
   "name": "brogaard-suite-app",
   "private": true,
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Brogaard Kalender: privat open source Android-kalender med indbygget CalDAV-synkronisering i Brogaard Suite-familien.",
   "license": "AGPL-3.0-only",
   "author": "mrbridgefarm (https://github.com/mrbridgefarm)",

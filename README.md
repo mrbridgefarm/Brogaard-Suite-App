@@ -1,6 +1,6 @@
 # Brogaard Kalender
 
-[![Version](https://img.shields.io/badge/release-v0.3.2-2563eb?style=flat-square)](https://github.com/mrbridgefarm/Brogaard-Suite-App/releases/latest)
+[![Version](https://img.shields.io/badge/release-v0.3.3-2563eb?style=flat-square)](https://github.com/mrbridgefarm/Brogaard-Suite-App/releases/latest)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0--only-059669?style=flat-square)](LICENSE)
 [![Build Android APK](https://github.com/mrbridgefarm/Brogaard-Suite-App/actions/workflows/build-apk.yml/badge.svg)](https://github.com/mrbridgefarm/Brogaard-Suite-App/actions/workflows/build-apk.yml)
 
@@ -50,7 +50,7 @@
 - **Dynamisk dato-ikon (2 designs):** Vælg under *Indstillinger → Udseende* mellem **Brogaard** (standard Android-ikonomrids i Bridgefarm-Suite stil med dato og 3 prikker) eller **Hvid med ugedag** (hvidt ikon med lokaliseret rød ugedag med store bogstaver som `MAN`/`MON` øverst og stort slankt sort datonummer nederst). Opdateres via `RTC_WAKEUP`-midnatsalarm samt periodisk WorkManager-sync.
 - **Indbygget app-opdatering via GitHub:** Appen tjekker automatisk hver 24. time — også i baggrunden via Android `WorkManager`, selv når appen er lukket — og giver en Android-notifikation (*"Ny version klar – tryk for at opdatere"*), der åbner direkte til *Indstillinger → Generelt*, hvor den signerede APK kan hentes med fremdriftslinje og installeres (understøtter både offentlige repos uden login og private repos med valgfrit lokalt GitHub-token).
 - **3 native Android-widgets:**
-  - **Dagsorden (Agenda):** Månedsheader med `+`-genvej, datonummer over ugedag, start–sluttidspunkt (`09:00–10:30` / *Hele dagen*), standardvisning **7 dage frem** (konfigurerbar 7 / 14 / 30 / 90 dage) og fuld synkronisering af appens hjørneform, aftale-stil og dæmpning.
+  - **Dagsorden (Agenda):** Månedsheader med `+`-genvej, datonummer over ugedag, start–sluttidspunkt (`09:00–10:30` / *Hele dagen*), fjerner automatisk afsluttede aftaler i dag og viser *"Der er ikke mere i dag."*, standardvisning **7 dage frem** (konfigurerbar 7 / 14 / 30 / 90 dage) og fuld synkronisering af appens hjørneform, aftale-stil og dæmpning.
   - **Måned:** Interaktiv månedskalender med månedspile og hændelsesprikker.
   - **Dato-ikon (1×1):** Live datomærke i Bridgefarm-Suite eller minimalistisk hvid stil.
 - **Fuld gennemsigtighed & tema:** Hver widget kan konfigureres individuelt med **System / Mørkt / Lyst** tema og **0–100 % gennemsigtig baggrund**.
@@ -60,7 +60,7 @@
 ## Installation (Signeret Android APK & AAB)
 
 1. Gå til [**Releases**](https://github.com/mrbridgefarm/Brogaard-Suite-App/releases) i dette repository.
-2. Download den signerede **`Brogaard-Kalender-release.apk`** fra den nyeste release (`v0.3.2`) — fra og med `v0.2.4` kan fremtidige opdateringer hentes og installeres direkte inde i appen under *Indstillinger → Generelt*.
+2. Download den signerede **`Brogaard-Kalender-release.apk`** fra den nyeste release (`v0.3.3`) — fra og med `v0.2.4` kan fremtidige opdateringer hentes og installeres direkte inde i appen under *Indstillinger → Generelt*.
 3. Åbn APK-filen på din Android-telefon og tillad installation fra denne kilde, hvis Android spørger.
 
 > **Bemærk ved opgradering fra tidligere `debug`-udgaver:** Hvis du allerede har `Brogaard-Kalender-debug.apk` (`v0.1.x`) installeret på telefonen, skal den afinstalleres **én gang**, før du installerer den signerede `Brogaard-Kalender-release.apk` (da release-nøglen har en anden signatur). Alle fremtidige signerede release-udgaver opdateres direkte oveni uden afinstallation.
