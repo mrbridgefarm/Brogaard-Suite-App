@@ -12,9 +12,9 @@ import { dedupeAttendees, isValidEmail, normalizeEmail, normalizePartstat } from
 import { normalizeDanishText } from './davXml';
 import {
   dateToIcalTimeInZone,
-  getLocalTimeZone,
   getVtimezoneComponent,
   registerDefaultTimezones,
+  resolveEventTimeZone,
 } from './timezoneUtils';
 
 registerDefaultTimezones();
@@ -414,8 +414,8 @@ export function buildEventIcs(event: CalendarEvent): string {
   comp.updatePropertyWithValue('prodid', '-//Brogaard Suite//Brogaard Kalender//DA');
 
   let activeTzid: string | undefined;
-  if (!event.allDay && (event.rrule || event.timeZone)) {
-    const candidate = event.timeZone || getLocalTimeZone();
+  if (!event.allDay) {
+    const candidate = resolveEventTimeZone(event.timeZone);
     const vtzComp = getVtimezoneComponent(candidate);
     if (vtzComp) {
       comp.addSubcomponent(vtzComp);
@@ -622,7 +622,7 @@ export function expandEvents(
         dtStart = ICAL.Time.fromDateString(ev.start.slice(0, 10));
       } else {
         registerDefaultTimezones();
-        const tzid = ev.timeZone || getLocalTimeZone();
+        const tzid = resolveEventTimeZone(ev.timeZone);
         dtStart = ICAL.TimezoneService.has(tzid)
           ? dateToIcalTimeInZone(new Date(ev.start), tzid)
           : ICAL.Time.fromJSDate(new Date(ev.start), false);

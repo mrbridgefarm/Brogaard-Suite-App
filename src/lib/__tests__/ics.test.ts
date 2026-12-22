@@ -234,4 +234,35 @@ describe('ics engine', () => {
       '2026-04-05T07:00:00.000Z', // 09:00 CEST
     ]);
   });
+
+  it('always emits VTIMEZONE and Europe/Copenhagen TZID (never UTC Z) for non-recurring timed events', () => {
+    const ev: CalendarEvent = {
+      id: 'cal-1::single-tz-1',
+      uid: 'single-tz-1@brogaard',
+      calendarId: 'cal-1',
+      title: 'Tandlæge',
+      start: '2026-12-22T14:00:00.000Z', // 15:00 CET
+      end: '2026-12-22T15:00:00.000Z', // 16:00 CET
+      allDay: false,
+      updatedAt: '2026-12-22T00:00:00.000Z',
+    };
+
+    const raw = buildEventIcs(ev);
+    expect(raw).toContain('BEGIN:VTIMEZONE');
+    expect(raw).toContain('TZID:Europe/Copenhagen');
+    expect(raw).toContain('DTSTART;TZID=Europe/Copenhagen:20261222T150000');
+    expect(raw).toContain('DTEND;TZID=Europe/Copenhagen:20261222T160000');
+
+    const parsed = parseIcs(raw, 'cal-1');
+    expect(parsed.events[0].timeZone).toBe('Europe/Copenhagen');
+    expect(parsed.events[0].start).toBe('2026-12-22T14:00:00.000Z');
+    expect(parsed.events[0].end).toBe('2026-12-22T15:00:00.000Z');
+
+    // Explicit Europe/Berlin stays Europe/Berlin; explicit UTC falls back to Europe/Copenhagen
+    const berlinRaw = buildEventIcs({ ...ev, timeZone: 'Europe/Berlin' });
+    expect(berlinRaw).toContain('DTSTART;TZID=Europe/Berlin:20261222T150000');
+
+    const utcFallbackRaw = buildEventIcs({ ...ev, timeZone: 'UTC' });
+    expect(utcFallbackRaw).toContain('DTSTART;TZID=Europe/Copenhagen:20261222T150000');
+  });
 });

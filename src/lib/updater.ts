@@ -1,5 +1,5 @@
 export const GITHUB_REPO = 'mrbridgefarm/Brogaard-Suite-App';
-export const FALLBACK_APP_VERSION = '0.3.3';
+export const FALLBACK_APP_VERSION = '0.3.4';
 
 export interface GitHubReleaseAsset {
   name: string;

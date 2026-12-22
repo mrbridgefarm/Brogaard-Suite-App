@@ -2,31 +2,43 @@ import ICAL from 'ical.js';
 
 export const DEFAULT_TIMEZONE = 'Europe/Copenhagen';
 
-export const COPENHAGEN_VTIMEZONE_ICS = [
-  'BEGIN:VCALENDAR',
-  'VERSION:2.0',
-  'BEGIN:VTIMEZONE',
-  'TZID:Europe/Copenhagen',
-  'X-LIC-LOCATION:Europe/Copenhagen',
-  'BEGIN:DAYLIGHT',
-  'TZOFFSETFROM:+0100',
-  'TZOFFSETTO:+0200',
-  'TZNAME:CEST',
-  'DTSTART:19700329T020000',
-  'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU',
-  'END:DAYLIGHT',
-  'BEGIN:STANDARD',
-  'TZOFFSETFROM:+0200',
-  'TZOFFSETTO:+0100',
-  'TZNAME:CET',
-  'DTSTART:19701025T030000',
-  'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU',
-  'END:STANDARD',
-  'END:VTIMEZONE',
-  'END:VCALENDAR',
-].join('\r\n');
+const SUPPORTED_CET_ZONES = ['Europe/Copenhagen', 'Europe/Berlin'] as const;
+
+export function buildEuCetVtimezoneIcs(tzid: string): string {
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'BEGIN:VTIMEZONE',
+    `TZID:${tzid}`,
+    `X-LIC-LOCATION:${tzid}`,
+    'BEGIN:DAYLIGHT',
+    'TZOFFSETFROM:+0100',
+    'TZOFFSETTO:+0200',
+    'TZNAME:CEST',
+    'DTSTART:19700329T020000',
+    'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU',
+    'END:DAYLIGHT',
+    'BEGIN:STANDARD',
+    'TZOFFSETFROM:+0200',
+    'TZOFFSETTO:+0100',
+    'TZNAME:CET',
+    'DTSTART:19701025T030000',
+    'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU',
+    'END:STANDARD',
+    'END:VTIMEZONE',
+    'END:VCALENDAR',
+  ].join('\r\n');
+}
+
+export const COPENHAGEN_VTIMEZONE_ICS = buildEuCetVtimezoneIcs(DEFAULT_TIMEZONE);
 
 const ZONE_FORMATTERS = new Map<string, Intl.DateTimeFormat>();
+const UTC_ZONE_RE = /^(?:ETC\/)?(?:UTC|GMT|UCT|ZULU|Z)$/i;
+
+function isUtcZone(tzid: string | null | undefined): boolean {
+  if (!tzid) return true;
+  return UTC_ZONE_RE.test(tzid.trim());
+}
 
 function getFormatterForZone(tzid: string): Intl.DateTimeFormat | null {
   const cached = ZONE_FORMATTERS.get(tzid);
@@ -52,22 +64,24 @@ function getFormatterForZone(tzid: string): Intl.DateTimeFormat | null {
 export function getLocalTimeZone(): string {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    return tz && tz.trim() ? tz : DEFAULT_TIMEZONE;
+    return tz && tz.trim() ? tz.trim() : DEFAULT_TIMEZONE;
   } catch {
     return DEFAULT_TIMEZONE;
   }
 }
 
 export function registerDefaultTimezones(): void {
-  if (ICAL.TimezoneService.has(DEFAULT_TIMEZONE)) return;
-  try {
-    const vcal = new ICAL.Component(ICAL.parse(COPENHAGEN_VTIMEZONE_ICS));
-    const vtz = vcal.getFirstSubcomponent('vtimezone');
-    if (vtz) {
-      ICAL.TimezoneService.register(vtz);
+  for (const tzid of SUPPORTED_CET_ZONES) {
+    if (ICAL.TimezoneService.has(tzid)) continue;
+    try {
+      const vcal = new ICAL.Component(ICAL.parse(buildEuCetVtimezoneIcs(tzid)));
+      const vtz = vcal.getFirstSubcomponent('vtimezone');
+      if (vtz) {
+        ICAL.TimezoneService.register(vtz);
+      }
+    } catch {
+      // Ignore if already registered
     }
-  } catch {
-    // Ignore if already registered
   }
 }
 
@@ -80,6 +94,23 @@ export function getVtimezoneComponent(tzid: string): ICAL.Component | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * Always resolves a non-UTC timezone for timed events, defaulting to `Europe/Copenhagen`
+ * (and preserving `Europe/Berlin` or other registered non-UTC zones when explicitly set).
+ */
+export function resolveEventTimeZone(explicitTz?: string | null): string {
+  registerDefaultTimezones();
+  const cleanExplicit = explicitTz?.trim();
+  if (cleanExplicit && !isUtcZone(cleanExplicit) && getVtimezoneComponent(cleanExplicit)) {
+    return cleanExplicit;
+  }
+  const local = getLocalTimeZone();
+  if (!isUtcZone(local) && getVtimezoneComponent(local)) {
+    return local;
+  }
+  return DEFAULT_TIMEZONE;
 }
 
 export function dateToIcalTimeInZone(date: Date, tzid: string): ICAL.Time {

@@ -928,4 +928,33 @@ describe('calendarStore IndexedDB startup & persistence', () => {
       globalThis.fetch = originalFetch;
     }
   });
+
+  it('assigns non-UTC Europe/Copenhagen timezone to newly saved non-recurring timed events', async () => {
+    await db.calendars.put({
+      id: 'local-1',
+      accountId: null,
+      name: 'Personlig',
+      color: '#2563eb',
+      visible: true,
+      readOnly: false,
+      supportsEvents: true,
+      supportsTasks: false,
+    });
+
+    const store = useCalendarStore();
+    await store.init();
+
+    await store.saveEvent({
+      calendarId: 'local-1',
+      title: 'Ny aftale',
+      allDay: false,
+      start: '2026-12-22T14:00:00.000Z',
+      end: '2026-12-22T15:00:00.000Z',
+      rrule: null,
+    });
+
+    expect(store.events[0].timeZone).toBeDefined();
+    expect(store.events[0].timeZone).not.toMatch(/^(?:UTC|GMT|Etc\/UTC)$/i);
+    expect(store.events[0].timeZone).toBe('Europe/Copenhagen');
+  });
 });

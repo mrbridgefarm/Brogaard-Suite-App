@@ -16,7 +16,7 @@ import {
 import { buildEventIcs, buildTaskIcs, expandEvents, exportCalendarIcs, parseIcs } from '@/lib/ics';
 import { getHolidayOccurrencesInRange } from '@/lib/danishHolidays';
 import { truncateRruleBeforeOccurrence } from '@/lib/rruleUtils';
-import { getLocalTimeZone } from '@/lib/timezoneUtils';
+import { resolveEventTimeZone } from '@/lib/timezoneUtils';
 import { dedupeAttendees, getAccountEmail, getConnectedUserEmails, normalizeEmail } from '@/lib/attendeeUtils';
 import {
   addUpdateProgressListener,
@@ -619,7 +619,7 @@ export const useCalendarStore = defineStore('calendar', () => {
       allDay: input.allDay,
       timeZone: input.allDay
         ? undefined
-        : input.timeZone || existing?.timeZone || (input.rrule ? getLocalTimeZone() : undefined),
+        : resolveEventTimeZone(input.timeZone || existing?.timeZone),
       description: input.description?.trim() || undefined,
       location: input.location?.trim() || undefined,
       rrule: input.rrule || null,
